@@ -138,6 +138,9 @@ atilimai.ekle({
   "e1.metin": [null, "Most of us use AI to ask questions and get answers. In this hands-on workshop we'll show you how to turn it into an assistant that does the work for you. Bring whichever one you use, whether that's ChatGPT, Gemini or Claude. The methods we cover work with all of them."],
   "e1.program": [null, "We start with the move from chat to agents, then spend time on prompts and context, skills, MCP, plugins and tools like Claude Code. Memory, security, verification and cost are on the programme too. In the last part, everyone builds a small automation of their own. The workshop is in lab room L3025 at Atılım University."],
   "e1.kayit": [null, "Registration form"],
+  "e1.materyal1": [null, "Material - 1"],
+  "e1.materyal2": [null, "Material - 2"],
+  "indir-txt": [null, " (downloads a .txt file)"],
   "duyurular.baslik": [null, "Latest from the society."],
   "butun-duyurular": [null, "All announcements"],
   "rapor.baslik": [null, "What happened in AI?"],
@@ -492,10 +495,13 @@ h2{font-size:clamp(2rem,4vw,3rem);line-height:1.1;letter-spacing:-.015em;
 .js .tl .detay>div{visibility:hidden;transition:visibility 0s .45s}
 .js .tl li.acik .detay>div{visibility:visible;transition:visibility 0s 0s}
 .tl .detay p{color:var(--metin-m);font-size:15px;line-height:1.7;max-width:60ch;padding-bottom:22px}
-/* Açıklamanın altındaki bağlantı (kayıt formu gibi). Haber satırının
-   "Devamı"sıyla aynı ses: mono 13px, lamba, ince alt çizgi, 44px dokunma
-   hedefi. Kapalı satırda visibility:hidden onu odak sırasından da çıkarıyor. */
-.tl-bag{display:inline-flex;align-items:center;min-height:44px;margin-bottom:22px;
+/* Açıklamanın altındaki bağlantılar (kayıt formu, indirilecek materyal).
+   Haber satırının "Devamı"sıyla aynı ses: mono 13px, lamba, ince alt çizgi,
+   44px dokunma hedefi. Yan yana dizilir, dar ekranda alt satıra geçer.
+   Kapalı satırda visibility:hidden onları odak sırasından da çıkarıyor. */
+.tl-baglar{display:flex;flex-wrap:wrap;column-gap:var(--sp-lg);row-gap:var(--sp-xs);
+  padding-bottom:22px}
+.tl-bag{display:inline-flex;align-items:center;min-height:44px;
   font-family:var(--mono);font-size:13px;color:var(--lamba-iz);
   border-bottom:1px solid var(--lamba-alt);padding-bottom:3px;transition:color .3s}
 .tl-bag:hover{color:var(--lamba-iz-h)}
@@ -750,6 +756,7 @@ body.no-alan .gecis{min-height:var(--sp-sec)}
 <!-- Simgeler: bir kez tanımlanır, <use> ile çağrılır. Betik de aynı kimlikleri kullanıyor. -->
 <svg class="tanimlar" aria-hidden="true" focusable="false">
   <symbol id="i-dis" viewBox="0 0 12 12"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4"/></symbol>
+  <symbol id="i-indir" viewBox="0 0 12 12"><path d="M6 1.5v6.5M3 5.5 6 8.5l3-3M2.5 10.5h7"/></symbol>
   <symbol id="i-ileri" viewBox="0 0 12 12"><path d="M2 6h8M6.5 2.5 10 6 6.5 9.5"/></symbol>
   <symbol id="i-ay" viewBox="0 0 12 12"><path d="M10 7.6A4.3 4.3 0 1 1 4.4 2a3.5 3.5 0 0 0 5.6 5.6Z"/></symbol>
   <symbol id="i-gunes" viewBox="0 0 12 12"><circle cx="6" cy="6" r="2.5"/><path d="M6 1.25h0M6 10.75h0M1.25 6h0M10.75 6h0M2.64 2.64h0M9.36 9.36h0M2.64 9.36h0M9.36 2.64h0"/></symbol>
@@ -870,17 +877,26 @@ body.no-alan .gecis{min-height:var(--sp-sec)}
          <div class="detay" id="etkinlik-N"><div><p data-i18n="eN.metin">Açıklama.</p></div></div>
        </li>
 
-       Açıklamanın altına isteğe bağlı bir dış bağlantı (kayıt formu gibi),
-       son <p>'den sonra, .detay'ın iç <div>'inde:
+       Açıklamanın altına isteğe bağlı bağlantılar, son <p>'den sonra,
+       .detay'ın iç <div>'inde tek bir .tl-baglar kutusunda. Dış bağlantı
+       (kayıt formu gibi) yeni sekmede açılır; materyal dosyası
+       materyaller/<etkinlik>/ altında durur ve download ile iner:
 
-       <a class="tl-bag" href="https://…" target="_blank" rel="noopener"><span data-i18n="eN.kayit">Kayıt formu</span><svg class="ok" aria-hidden="true"><use href="#i-dis"/></svg><span class="gizli" data-i18n="yeni-sekme"> (yeni sekmede açılır)</span></a> -->
+       <div class="tl-baglar">
+         <a class="tl-bag" href="https://…" target="_blank" rel="noopener"><span data-i18n="eN.kayit">Kayıt formu</span><svg class="ok" aria-hidden="true"><use href="#i-dis"/></svg><span class="gizli" data-i18n="yeni-sekme"> (yeni sekmede açılır)</span></a>
+         <a class="tl-bag" href="materyaller/…/materyal-1.txt" download="…-materyal-1.txt"><span data-i18n="eN.materyal1">Materyal - 1</span><svg class="ok" aria-hidden="true"><use href="#i-indir"/></svg><span class="gizli" data-i18n="indir-txt"> (.txt dosyası iner)</span></a>
+       </div> -->
   <ul class="tl reveal" id="tl">
     <li>
       <button type="button" aria-expanded="false" aria-controls="etkinlik-1"><time datetime="2026-12-04"><span data-i18n="e1.tarih">4 Ara</span> <span class="gun" data-i18n="e1.gun">Cuma</span></time><span class="baslik" data-i18n="e1.baslik">AI Masterclass</span><span class="yer" data-i18n="e1.yer">L3025 · 18.00</span><svg class="isaret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
       <div class="detay" id="etkinlik-1"><div>
         <p data-i18n="e1.metin">Yapay zekayı çoğumuz soru sorup cevap almak için kullanıyoruz. Bu uygulamalı atölyede onu senin yerine iş yapan bir asistana nasıl dönüştürebileceğini göstereceğiz. ChatGPT, Gemini ya da Claude, hangisini kullanıyorsan onunla gel. Konuşacağımız yöntemleri hepsinde uygulayabilirsin.</p>
         <p data-i18n="e1.program">Program sohbetten agent'a geçişle başlıyor. Ardından prompt ve bağlam, skill'ler, MCP, plugin'ler ve Claude Code gibi araçlar üzerinde duracağız. Hafıza, güvenlik, doğrulama ve maliyet konularına da değineceğiz. Son bölümde herkes kendi küçük otomasyonunu kuracak. Atölye Atılım Üniversitesi'nde, L3025 numaralı lab sınıfında.</p>
-        <a class="tl-bag" href="https://forms.gle/a3m9GW4G3dpBXRva9" target="_blank" rel="noopener"><span data-i18n="e1.kayit">Kayıt formu</span><svg class="ok" aria-hidden="true"><use href="#i-dis"/></svg><span class="gizli" data-i18n="yeni-sekme"> (yeni sekmede açılır)</span></a>
+        <div class="tl-baglar">
+          <a class="tl-bag" href="https://forms.gle/a3m9GW4G3dpBXRva9" target="_blank" rel="noopener"><span data-i18n="e1.kayit">Kayıt formu</span><svg class="ok" aria-hidden="true"><use href="#i-dis"/></svg><span class="gizli" data-i18n="yeni-sekme"> (yeni sekmede açılır)</span></a>
+          <a class="tl-bag" href="materyaller/ai-masterclass/materyal-1.txt" download="ai-masterclass-materyal-1.txt"><span data-i18n="e1.materyal1">Materyal - 1</span><svg class="ok" aria-hidden="true"><use href="#i-indir"/></svg><span class="gizli" data-i18n="indir-txt"> (.txt dosyası iner)</span></a>
+          <a class="tl-bag" href="materyaller/ai-masterclass/materyal-2.txt" download="ai-masterclass-materyal-2.txt"><span data-i18n="e1.materyal2">Materyal - 2</span><svg class="ok" aria-hidden="true"><use href="#i-indir"/></svg><span class="gizli" data-i18n="indir-txt"> (.txt dosyası iner)</span></a>
+        </div>
       </div></div>
     </li>
   </ul>

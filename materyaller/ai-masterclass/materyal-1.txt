@@ -1,0 +1,20 @@
+<baglam>
+- Şirket: 200 kişilik bir yazılım şirketi
+- Alıcılar: Farklı departmanlardan 5 yeni çalışan
+- Ton: Samimi ama kurumsal; "sen" dili kullan
+- İlk gün: Pazartesi 09:30, 3. kat resepsiyonda karşılama, ardından ekip tanışması
+</baglam>
+<kisitlar>
+- En fazla 150 kelime
+- Klişe ifadelerden kaçın ("aramıza katıldığın için mutluyuz" gibi)
+- Emoji kullanma
+- Türkçe yaz
+</kisitlar>
+<cikti_formati>
+- Bir konu satırı (en fazla 8 kelime)
+- Selamlama, 2 kısa paragraf, ilk gün için 3 maddelik liste, kapanış
+</cikti_formati>
+<ornek>
+Konu: Pazartesi görüşmek üzere!
+Merhaba Ayşe, ...
+</ornek>

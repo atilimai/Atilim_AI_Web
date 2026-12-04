@@ -715,7 +715,10 @@ HTML'i önbellekte tutabiliyor.
   metin ve program topluluğun afişinden ve iki WhatsApp duyurusundan, sınıf
   ve kayıt formu ikinci duyurudan; bitiş saati verilmedi). Kayıt formu
   satırın açıklamasının altında `a.tl-bag` ile bağlı; kalıbı `#etkinlikler`'deki
-  yorumda.
+  yorumda. 4 Aralık'ta yanına atölyede kullanılan iki materyal eklendi
+  ("Materyal - 1", "Materyal - 2"): `materyaller/ai-masterclass/` altında UTF-8
+  `.txt`, `download` ile iner. Bağlantılar `.tl-baglar` kutusunda yan yana.
+  Etkinliği listeden sildiğinde `materyaller/` altındaki klasörünü de sil.
   Satır kalıbı `#etkinlikler`'nin içinde yorum olarak duruyor. Açıklamanın altına isteğe bağlı bir
   fotoğraf şeridi konabiliyor (`figure.tl-foto`, üç kare): dosyalar
   `images/etkinlikler/` altında 640 px kare WebP, her birinin kendi `alt`

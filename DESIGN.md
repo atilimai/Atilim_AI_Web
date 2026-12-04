@@ -1022,6 +1022,12 @@ through `padding-left` and a matching negative margin, so the link's focus ring 
 3px offset) is not cut off at the left edge. A closed row's `visibility:hidden` takes the link
 out of the tab order.
 
+Since 2026-12-04 the links sit in a `.tl-baglar` row (flex, wrapping, `sp-lg` apart, `sp-xs`
+between wrapped lines, 22px below), and a link may also be a download: a same-origin `.txt`
+under `materyaller/<event>/` with the `download` attribute, the `i-indir` arrow (down stroke
+onto a baseline, same 1.5px line language) and a hidden "(.txt dosyası iner)" instead of the
+new-tab note.
+
 Each row is a real `<button>` inside its `<li>`, so keyboard operation needs no extra code.
 `aria-expanded` lives on that button — the `<li>` is not operable, and state parked there is
 never announced. Appearance is driven by a separate `.acik` class on the `<li>`, the same
