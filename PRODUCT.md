@@ -80,7 +80,12 @@ visitors configure.
   took its place; the copy builds on the invitation in the society's Instagram story poster,
   the mention of this term's projects and hackathon teams, the venue's games area (board
   games, billiards, darts) and the venue itself come from the team,
-  and the end time is left out on purpose (none was set). A past event removes itself (the row's last day is compared with the visitor's
+  and the end time is left out on purpose (none was set). On 2026-11-30 that row was removed
+  and the society's AI Masterclass (Friday 4 December, 18:00, lab room L3025) took its place: a
+  hands-on workshop on turning AI from something you ask questions into something that does
+  work. The copy and programme come from the society's poster and its two WhatsApp
+  announcements, the room and the registration form (Google Forms, linked from the row) from
+  the second; no end time was given. A past event removes itself (the row's last day is compared with the visitor's
   date) and the one-line "nothing scheduled" footnote returns when the list is empty. Since
   2026-10-19 the weekly report sits above the events on the landing page (team decision).
 - **The digest publishes on Tuesdays and covers Tuesday to Tuesday** — each issue gathers

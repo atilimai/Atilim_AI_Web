@@ -131,11 +131,13 @@ atilimai.ekle({
   "olcum.yuruyen": [null, "ongoing projects"],
   "etkinlikler.baslik": [null, "Upcoming events."],
   "etkinlikler.bos": [null, "No events are scheduled right now."],
-  "e1.tarih": [null, "6 Nov"],
+  "e1.tarih": [null, "4 Dec"],
   "e1.gun": [null, "Friday"],
-  "e1.baslik": [null, "Meet and Greet"],
-  "e1.yer": [null, "V!be İncek · 18:30"],
-  "e1.metin": [null, "We're meeting up at V!be İncek on Friday evening. We'll be talking about this term's projects and our hackathon teams. If you want to hear about them, or maybe get involved, we'd love to have you there. After the meeting, let's spend a fun evening together over billiards, darts and board games. Even if you've never touched AI before, come along and say hi."],
+  "e1.baslik": [null, "AI Masterclass"],
+  "e1.yer": [null, "L3025 · 18:00"],
+  "e1.metin": [null, "Most of us use AI to ask questions and get answers. In this hands-on workshop we'll show you how to turn it into an assistant that does the work for you. Bring whichever one you use, whether that's ChatGPT, Gemini or Claude. The methods we cover work with all of them."],
+  "e1.program": [null, "We start with the move from chat to agents, then spend time on prompts and context, skills, MCP, plugins and tools like Claude Code. Memory, security, verification and cost are on the programme too. In the last part, everyone builds a small automation of their own. The workshop is in lab room L3025 at Atılım University."],
+  "e1.kayit": [null, "Registration form"],
   "duyurular.baslik": [null, "Latest from the society."],
   "butun-duyurular": [null, "All announcements"],
   "rapor.baslik": [null, "What happened in AI?"],
@@ -484,10 +486,19 @@ h2{font-size:clamp(2rem,4vw,3rem);line-height:1.1;letter-spacing:-.015em;
    olarak dinliyordu — durum ile içerik çelişiyordu. visibility ikisini
    eşitler. .js kapısı şart: betik yokken satırlar zaten açık geliyor.
    Gecikme kapanış animasyonu kadar; metin kapanırken görünür kalır. */
-.tl .detay>div{overflow:hidden}
+/* Kırpma kutusu sola 6px taşar, içerik yerinde kalır: açıklamadaki bir
+   bağlantının odak halkası (2px + 3px aralık) sol kenarda kesilmesin. */
+.tl .detay>div{overflow:hidden;padding-left:6px;margin-left:-6px}
 .js .tl .detay>div{visibility:hidden;transition:visibility 0s .45s}
 .js .tl li.acik .detay>div{visibility:visible;transition:visibility 0s 0s}
 .tl .detay p{color:var(--metin-m);font-size:15px;line-height:1.7;max-width:60ch;padding-bottom:22px}
+/* Açıklamanın altındaki bağlantı (kayıt formu gibi). Haber satırının
+   "Devamı"sıyla aynı ses: mono 13px, lamba, ince alt çizgi, 44px dokunma
+   hedefi. Kapalı satırda visibility:hidden onu odak sırasından da çıkarıyor. */
+.tl-bag{display:inline-flex;align-items:center;min-height:44px;margin-bottom:22px;
+  font-family:var(--mono);font-size:13px;color:var(--lamba-iz);
+  border-bottom:1px solid var(--lamba-alt);padding-bottom:3px;transition:color .3s}
+.tl-bag:hover{color:var(--lamba-iz-h)}
 /* Açıklamanın altındaki fotoğraflar. Kareler width/height ve aspect-ratio
    ile yer tutar; geç gelen görsel satırı itmez. loading="lazy": sayfa
    açılışında inmezler, bölüm ekrana yaklaşınca iner (satır kapalı olsa da,
@@ -857,11 +868,20 @@ body.no-alan .gecis{min-height:var(--sp-sec)}
        <li>
          <button type="button" aria-expanded="false" aria-controls="etkinlik-N"><time datetime="YYYY-AA-GG"><span data-i18n="eN.tarih">12 Eyl</span> <span class="gun" data-i18n="eN.gun">Cumartesi</span></time><span class="baslik" data-i18n="eN.baslik">Başlık</span><span class="yer" data-i18n="eN.yer">Yer</span><svg class="isaret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
          <div class="detay" id="etkinlik-N"><div><p data-i18n="eN.metin">Açıklama.</p></div></div>
-       </li> -->
+       </li>
+
+       Açıklamanın altına isteğe bağlı bir dış bağlantı (kayıt formu gibi),
+       son <p>'den sonra, .detay'ın iç <div>'inde:
+
+       <a class="tl-bag" href="https://…" target="_blank" rel="noopener"><span data-i18n="eN.kayit">Kayıt formu</span><svg class="ok" aria-hidden="true"><use href="#i-dis"/></svg><span class="gizli" data-i18n="yeni-sekme"> (yeni sekmede açılır)</span></a> -->
   <ul class="tl reveal" id="tl">
     <li>
-      <button type="button" aria-expanded="false" aria-controls="etkinlik-1"><time datetime="2026-11-06"><span data-i18n="e1.tarih">6 Kas</span> <span class="gun" data-i18n="e1.gun">Cuma</span></time><span class="baslik" data-i18n="e1.baslik">Tanışma Toplantısı</span><span class="yer" data-i18n="e1.yer">V!be İncek · 18.30</span><svg class="isaret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
-      <div class="detay" id="etkinlik-1"><div><p data-i18n="e1.metin">Cuma akşamı V!be İncek'te buluşuyoruz. Bu dönemki projelerimizi ve hackathon takımlarımızı orada konuşacağız. Bunlardan haberdar olmak, belki bir ucundan tutmak istiyorsan seni de aramızda görmek isteriz. Toplantımızdan sonra da bilardo, dart ve kutu oyunlarıyla birlikte güzel bir akşam geçirelim. Yapay zekayla daha önce hiç uğraşmadıysan da gel, tanışalım.</p></div></div>
+      <button type="button" aria-expanded="false" aria-controls="etkinlik-1"><time datetime="2026-12-04"><span data-i18n="e1.tarih">4 Ara</span> <span class="gun" data-i18n="e1.gun">Cuma</span></time><span class="baslik" data-i18n="e1.baslik">AI Masterclass</span><span class="yer" data-i18n="e1.yer">L3025 · 18.00</span><svg class="isaret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+      <div class="detay" id="etkinlik-1"><div>
+        <p data-i18n="e1.metin">Yapay zekayı çoğumuz soru sorup cevap almak için kullanıyoruz. Bu uygulamalı atölyede onu senin yerine iş yapan bir asistana nasıl dönüştürebileceğini göstereceğiz. ChatGPT, Gemini ya da Claude, hangisini kullanıyorsan onunla gel. Konuşacağımız yöntemleri hepsinde uygulayabilirsin.</p>
+        <p data-i18n="e1.program">Program sohbetten agent'a geçişle başlıyor. Ardından prompt ve bağlam, skill'ler, MCP, plugin'ler ve Claude Code gibi araçlar üzerinde duracağız. Hafıza, güvenlik, doğrulama ve maliyet konularına da değineceğiz. Son bölümde herkes kendi küçük otomasyonunu kuracak. Atölye Atılım Üniversitesi'nde, L3025 numaralı lab sınıfında.</p>
+        <a class="tl-bag" href="https://forms.gle/a3m9GW4G3dpBXRva9" target="_blank" rel="noopener"><span data-i18n="e1.kayit">Kayıt formu</span><svg class="ok" aria-hidden="true"><use href="#i-dis"/></svg><span class="gizli" data-i18n="yeni-sekme"> (yeni sekmede açılır)</span></a>
+      </div></div>
     </li>
   </ul>
   <p class="tl-bos reveal" id="tlBos" data-i18n="etkinlikler.bos" hidden>Şu an planlanmış bir etkinlik yok.</p>

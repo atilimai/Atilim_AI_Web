@@ -710,7 +710,12 @@ HTML'i önbellekte tutabiliyor.
   afişin davetinden yola çıkılarak yazıldı; dönem projeleri ve hackathon
   takımları kısmı, mekândaki oyun alanı (kutu oyunları, bilardo, dart) ve yer
   ekipten — afişte yer henüz
-  yoktu; bitiş saati verilmedi, bilerek yazılmadı).
+  yoktu; bitiş saati verilmedi, bilerek yazılmadı). 30 Kasım'da o satır
+  kalktı, yerine 4 Aralık Cuma'daki AI Masterclass geldi (L3025, 18.00;
+  metin ve program topluluğun afişinden ve iki WhatsApp duyurusundan, sınıf
+  ve kayıt formu ikinci duyurudan; bitiş saati verilmedi). Kayıt formu
+  satırın açıklamasının altında `a.tl-bag` ile bağlı; kalıbı `#etkinlikler`'deki
+  yorumda.
   Satır kalıbı `#etkinlikler`'nin içinde yorum olarak duruyor. Açıklamanın altına isteğe bağlı bir
   fotoğraf şeridi konabiliyor (`figure.tl-foto`, üç kare): dosyalar
   `images/etkinlikler/` altında 640 px kare WebP, her birinin kendi `alt`

@@ -1013,6 +1013,15 @@ English key. Files are 640px square WebP (45–70 KB) in `images/etkinlikler/`, 
 lazily: they stay off the first screen's bill and arrive when the section nears the viewport,
 whether or not the row is open.
 
+A row's description may also end in one outbound link, `a.tl-bag` (since 2026-11-30, first
+used for a registration form). It speaks in the news row's "Devamı" voice: mono 13px,
+`lamba-iz`, a `lamba-alt` underline, a 44px target, `lamba-iz-h` on hover, and the `i-dis`
+arrow plus the hidden "(yeni sekmede açılır)" like every other new-tab link. The description's
+clipping box (`overflow:hidden`, needed for the accordion) reaches 6px to the left of the text
+through `padding-left` and a matching negative margin, so the link's focus ring (2px with a
+3px offset) is not cut off at the left edge. A closed row's `visibility:hidden` takes the link
+out of the tab order.
+
 Each row is a real `<button>` inside its `<li>`, so keyboard operation needs no extra code.
 `aria-expanded` lives on that button — the `<li>` is not operable, and state parked there is
 never announced. Appearance is driven by a separate `.acik` class on the `<li>`, the same
