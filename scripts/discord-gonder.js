@@ -151,7 +151,7 @@ const embedler = sayi.haberler.map((h, sira) => {
 
   /* Dis kaynak linki basliga konmadiysa aciklamanin sonunda dursun ki
    * haber hem sitedeki haline hem de kaynagina baglansin. */
-  if (h.link && detay) parcalar.push(`[Kaynağa git](${h.link})`);
+  if (httpMu(h.link) && detay) parcalar.push(`[Kaynağa git](${h.link})`);
 
   const embed = {
     color: RENK,

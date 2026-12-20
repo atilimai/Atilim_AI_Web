@@ -21,7 +21,9 @@ jobs:
       # Script'in npm bagimliligi yok; yalnizca fs/path ve global fetch kullaniyor,
       # ikisi de runner'da hazir gelen Node'da var. Bu yuzden setup-node adimi
       # kaldirildi - kurulacak bir sey olmayinca surdurulecek bir surum de kalmiyor.
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
       - name: Discord'a gönder
         env:
@@ -30,11 +32,13 @@ jobs:
         run: node scripts/discord-gonder.js
 
       - name: Gönderim durumunu kaydet
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [[ -n "$(git status --porcelain content/.son-gonderilen)" ]]; then
             git config user.name  "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add content/.son-gonderilen
             git commit -m "Discord: son gönderilen sayı güncellendi [skip ci]"
-            git push
+            git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD
           fi
