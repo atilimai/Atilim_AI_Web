@@ -368,6 +368,70 @@ Components → Görünüm denetimi.
 - Denetimin CSS'i, betiği ve biçimlendirmesi beş sayfada, başlangıç ve renk
   bloğu altı sayfada birebir aynı. Birini değiştirirsen hepsini değiştir.
 
+## Kar
+
+Yılbaşı için konmuş geçici bir efekt. 23 Aralık 2026 ile 2 Ocak 2027 arasında
+(ikisi de dahil, Türkiye saatiyle) varsayılan olarak açık. 3 Ocak 00:00'da
+deploy beklemeden kapanıyor; o sırada açık duran sayfada da diniyor.
+
+Hepsi depo kökündeki `kar.js`'te. Çubuğu olan beş sayfa onu tek satırla
+çağırıyor (`<script async src="kar.js"></script>`), sitenin geri kalanı karı
+bilmiyor. Dosya silinse, hata verse ya da hiç inmese sayfalar aynen çalışır.
+`async`'i `defer` yapma: `DOMContentLoaded` bu dosyayı beklemeye başlar,
+İngilizce sayfada metin geç görünür.
+
+Ziyaretçi karı dil ve tema panelindeki "Kar" satırından kapatıyor. O satırı da
+`kar.js` ekliyor, panelin beş kopyasına dokunulmadı. Seçim `localStorage`'da
+`atilimai.kar` = `kapali` diye duruyor; kayıt yoksa kar açık.
+
+| Ne yapacaksan | Nasıl |
+|---|---|
+| hemen kapatmak | `kar.js`'in en üstünde `ACIK = false` |
+| azaltmak ya da çoğaltmak | aynı yerde `YOGUNLUK` (1 normal, 2 iki katı) |
+| bitişini izlemek | adrese `?kar-tarih=2027-01-02T23:59:50` ekle; saat o andan akar, on saniye sonra kar diner |
+| dönem dışında görmek | `?kar-tarih=2026-12-28` |
+| testleri koşmak | depo kökünde `node --test` (kurulacak paket yok) |
+
+**Kırmadan dokunmak için bilmen gerekenler:**
+
+- **Tuval yazının önünde duruyor.** Arkada durması daha doğru görünüyordu, önce
+  öyle yapıldı; ama Chrome o zaman yazının ClearType yumuşatmasını kapatıyor.
+  23 Aralık 2026'da ölçüldü: `haberler.html`'de 12.625 yazı pikseli değişti,
+  tuval öne alınınca sıfır. Yazının üstüne kar düşmemesini `olc()` sağlıyor.
+  Ekrandaki yazı, bağlantı ve görsellerin kutularını topluyor; tane kutuya 18 px
+  kala solmaya başlıyor, kutunun içinde hiç çizilmiyor. Üstüne kar yağmaması
+  gereken yeni bir öğe türü eklersen (grafik, harita) `DOLU` listesine yaz.
+  Tuval ana sayfada yapışkan çubuğun altından başlıyor: arkasına uzansaydı
+  tarayıcı çubuğun buzlu camını her karede yeniden bulanıklaştırırdı.
+- **Çizim ayrı bir iş parçacığında (Worker).** Ana iş parçacığında çizerken
+  `haberler.html` saniyede 500 ms işlemci harcıyordu, şimdi 6 ms. `kar.js`
+  kendini bir kez daha Worker olarak açıyor; `motorKur`'un içine `window` ya da
+  `document` kullanan bir şey eklersen orada patlar. Safari'de çizim hâlâ ana iş
+  parçacığında: Worker yolu orada denenemedi, WebKit'in hata kayıtlarında da boş
+  kalan tuvaller var.
+- **Kendiliğinden durduğu yerler:** arka plandaki sekme, iki dakika
+  dokunulmayan sayfa, hareketi azaltan cihaz, Windows'un karşıtlık temaları,
+  panelin haber önizlemesi, kare hızını tutturamayan cihaz. Sonuncusu sekme
+  kapanana kadar hatırlanıyor (`sessionStorage`, `atilimai.kar-yavas`);
+  ziyaretçi panelden "Açık" derse bir daha deneniyor.
+- **İki kurala bilerek uymuyor.** `DESIGN.md`'ye göre kendiliğinden oynayan her
+  şey beş saniyede durmalı, "Alan katmanı"na göre de süs için telefonun pili
+  harcanmaz. Kar on günlük bir süs ve kapatma düğmesi var, WCAG 2.2.2 de düğmeyi
+  yeterli sayıyor. Kalıcı bir katmana örnek gösterme.
+- **`404.html`'de kar yok**, çünkü panel yok: kapatma düğmesini koyacak yer
+  olmazdı. Çubuğu ve paneli olan yeni bir sayfa açarsan satırı ona da ekle,
+  adını `testler/kar.test.js`'in son testindeki listeye yaz.
+- **Panelin adlarını kullanıyor:** `#ayarPanel`, `#ayarBtn`'ın içindeki
+  `.gizli`, `.ayar-grup`, `.ayar-ad`, `.ayar-secenek`. Bunları değiştirirsen site
+  bozulmaz ama kar sessizce kaybolur ya da satırı biçimsiz kalır.
+
+**Kaldırmak için** (acelesi yok, dönem dışında tek bedeli sayfa başına bir dosya
+isteği):
+
+1. `kar.js` ile `testler/` klasörünü sil; klasörde başka test yok.
+2. Beş sayfadaki satırı sil: `grep -n "kar.js" *.html`
+3. Bu bölümü sil.
+
 ## Veri sözleşmesi
 
 `content/haberler.json`:
