@@ -8,8 +8,6 @@
 
 Atılım Üniversitesi Yapay Zeka Topluluğu'nun web sitesi. Etkinliklerimiz, projelerimiz ve her salı çıkan yapay zeka raporu orada. Topluluğa katılmak için bölüm şartı da önkoşul da yok.
 
-Bu depoda sitenin kodu duruyor. Siteyi görmek için bir şey indirmen ya da kurman gerekmiyor: **[atilimai.org](https://atilimai.org)** adresini aç, yeter. Telefonda da bilgisayarda da çalışır, Türkçe ve İngilizce okunur.
-
 | Ne arıyorsun | Nerede |
 |---|---|
 | Topluluk, etkinlikler, projeler | [atilimai.org](https://atilimai.org) |
