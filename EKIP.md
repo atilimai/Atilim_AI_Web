@@ -552,7 +552,7 @@ sıralamayı, tekrar kontrolünü ve 3 raptiye sınırını sizin yerinize yapı
   gün ve saat dilimsiz okunabilir. Kartta tarih `atilimai.tarih(zaman.slice(0,10))`
   (ay adı ortak sözlükten, dile göre), saat `zaman.slice(11,16)`.
 - `sabit` yoksa `false`. `medya[].src` göreli ve `images/duyurular/<16 hane>.(webp|mp4)`;
-  sayfa başka bir kalıbı ya da `http(s)` dışını reddeder.
+  sayfa bunun dışındaki her adresi atlar, `http(s)` ile başlayanı da.
 - Metin en çok 4096 karakter (WhatsApp'ın sınırı; panel kesmez, reddeder). Biçim
   WhatsApp'ınki: `*kalın*`, `_italik_`, `~üstü çizili~`, `` `kod` ``, düz `http(s)` bağlantılar.
   Çizici yalnızca bunları üretir; HTML, `javascript:` bağlantı ve başka her şey düz metin kalır.
@@ -647,7 +647,11 @@ HTML'i önbellekte tutabiliyor.
 
 - **`file://` ile açma.** Sayfalar haberleri `fetch` ile okur, dosya
   protokolünde bu engellenir. Ana sayfa *"Haftalık rapor şu an yüklenemedi."*
-  der, okuma sayfaları kendi hata kartını gösterir. Yerel sunucu kullan.
+  der, okuma sayfaları kendi hata kartını gösterir. Yerel sunucu kullan: depo
+  kökünde `python -m http.server 8000` (ya da `npx serve .`), sonra
+  `http://localhost:8000`. Telefondan bakmak için aynı ağda `localhost` yerine
+  bilgisayarın IP adresini yaz. Değişikliği gerçek `content/haberler.json` ile
+  dene; kaynağı, görseli ya da tam metni boş olan haber farklı çiziliyor.
 - **`innerHTML` kullanma.** Panelden gelen metin kullanıcı girdisidir; her şey
   `textContent` ile basılıyor ve bu bilinçli. Tek istisna, sayfaların kendi
   oluşturduğu DOM düğümleridir.
